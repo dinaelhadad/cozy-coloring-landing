@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Little Moments Coloring Book for Adults and Kids</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap');
+
+        :root {
+            --primary: #d4a5a5;
+            --primary-dark: #a88080;
+            --accent: #f0e6d8;
+            --text-light: #6b5b4a;
+            --text-dark: #2c2418;
+        }
+
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Light Mode */
+        body {
+            background-color: #faf8f5;
+            color: var(--text-dark);
+        }
+
+        /* Dark Mode */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #1a1410;
+                color: #e8dfd5;
+            }
+            
+            .card-light {
+                background-color: #2c2418;
+                border-color: #3d3428;
+            }
+
+            .text-muted {
+                color: #b5a89a;
+            }
+
+            .btn-primary {
+                background-color: var(--primary-dark);
+                color: white;
+            }
+
+            .btn-primary:hover {
+                background-color: #8b6f63;
+            }
+        }
+
+        /* Light Mode */
+        .card-light {
+            background-color: white;
+            border-color: #e8dfd5;
+        }
+
+        .text-muted {
+            color: #9d8b77;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(212, 165, 165, 0.2);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .fade-in-down {
+            animation: fadeInDown 0.6s ease forwards;
+        }
+
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+
+        /* Scroll reveal */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Feature icon */
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 16px;
+        }
+
+        /* Hero gradient */
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(212, 165, 165, 0.1), rgba(240, 230, 216, 0.2));
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .hero-gradient {
+                background: linear-gradient(135deg, rgba(212, 165, 165, 0.05), rgba(212, 165, 165, 0.1));
+            }
+        }
+
+        /* Testimonial cards */
+        .testimonial-card {
+            border-left: 4px solid var(--primary);
+            padding-left: 20px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 900px;
+            width: 90%;
+            position: relative;
+            animation: fadeInUp 0.3s ease;
+            margin: auto;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .modal-content {
+                background-color: #2c2418;
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--text-light);
+            background: none;
+            border: none;
+        }
+
+        /* Image gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #e8dfd5;
+            background: white;
+            transition: transform 0.3s ease;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .gallery-item {
+                background: #2c2418;
+                border-color: #3d3428;
+            }
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-4px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .price-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin: 16px 0;
+            font-size: 20px;
+        }
+
+        /* Product showcase */
+        .product-showcase {
+            background: linear-gradient(135deg, rgba(212, 165, 165, 0.08), rgba(240, 230, 216, 0.15));
+            border-radius: 16px;
+            padding: 24px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-black/60 border-b border-gray-200 dark:border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold" style="color: var(--primary);">🎨 Cozy</div>
+            <div class="hidden md:flex gap-8">
+                <a href="#features" class="text-sm hover:text-opacity-70 transition">Features</a>
+                <a href="#gallery" class="text-sm hover:text-opacity-70 transition">Gallery</a>
+                <a href="#benefits" class="text-sm hover:text-opacity-70 transition">Benefits</a>
+                <a href="#cta" class="text-sm hover:text-opacity-70 transition">Get Started</a>
+            </div>
+            <button data-gumroad-action="buy" class="btn-primary px-6 py-2 rounded-full text-sm font-medium">
+                Buy Now
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-4 hero-gradient">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Left: Text Content -->
+                <div class="fade-in-up">
+                    <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight" style="color: var(--text-dark);">
+                        Find Your Calm in <span style="color: var(--primary);">Cozy Little Moments</span>
+                    </h1>
+                    <p class="text-lg text-muted mb-8 leading-relaxed">
+                        Escape the stress of your day with the cozy world of Lily. This digital coloring book invites you to embrace tranquility through simple, heartwarming scenes designed to help you unwind, practice mindfulness, and express your creativity.
+                    </p>
+                    
+                    <div class="price-badge" data-gumroad-field="price">$2.99</div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                        <button data-gumroad-action="buy" class="btn-primary px-8 py-4 rounded-full font-semibold text-lg hover:shadow-lg">
+                            Get Cozy Little Moments
+                        </button>
+                        <a href="#gallery" class="border-2 px-8 py-4 rounded-full font-semibold text-lg text-center hover:bg-opacity-5 transition" style="border-color: var(--primary); color: var(--primary);">
+                            See Inside
+                        </a>
+                    </div>
+
+                    <div class="mt-8 flex gap-6 text-sm">
+                        <div>
+                            <div class="font-bold text-xl">100+</div>
+                            <div class="text-muted">Pages to color</div>
+                        </div>
+                        <div>
+                            <div class="font-bold text-xl">👨‍👩‍👧</div>
+                            <div class="text-muted">All ages</div>
+                        </div>
+                        <div>
+                            <div class="font-bold text-xl">⭐⭐⭐⭐⭐</div>
+                            <div class="text-muted">Loved by many</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Product Image -->
+                <div class="fade-in-down relative">
+                    <div class="relative w-full max-w-md mx-auto float">
+                        <svg width="100%" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#d4a5a5;stop-opacity:0.2"/>
+                                    <stop offset="100%" style="stop-color:#f0e6d8;stop-opacity:0.1"/>
+                                </linearGradient>
+                                <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#7DD3C0;stop-opacity:0.3"/>
+                                    <stop offset="100%" style="stop-color:#E8A0BF;stop-opacity:0.3"/>
+                                </linearGradient>
+                            </defs>
+                            
+                            <!-- Background -->
+                            <rect width="400" height="500" fill="url(#grad1)"/>
+                            
+                            <!-- Decorative circles -->
+                            <circle cx="350" cy="80" r="60" fill="url(#grad2)" opacity="0.4"/>
+                            <circle cx="50" cy="420" r="80" fill="url(#grad2)" opacity="0.3"/>
+                            
+                            <!-- Main illustration -->
+                            <g transform="translate(200, 220)">
+                                <!-- Cat sleeping -->
+                                <ellipse cx="0" cy="0" rx="60" ry="50" fill="#FFF4E6" stroke="#333" stroke-width="2"/>
+                                <!-- Ears -->
+                                <path d="M -35 -45 L -40 -70 L -25 -50 Z" fill="#FFF4E6" stroke="#333" stroke-width="2"/>
+                                <path d="M 35 -45 L 40 -70 L 25 -50 Z" fill="#FFF4E6" stroke="#333" stroke-width="2"/>
+                                <!-- Face -->
+                                <circle cx="-15" cy="-10" r="5" fill="#333"/>
+                                <circle cx="15" cy="-10" r="5" fill="#333"/>
+                                <path d="M 0 5 Q -8 10 -12 8" stroke="#333" stroke-width="2" fill="none"/>
+                                <path d="M 0 5 Q 8 10 12 8" stroke="#333" stroke-width="2" fill="none"/>
+                                <!-- Tail -->
+                                <path d="M 55 10 Q 85 -20 80 -50" stroke="#FFA726" stroke-width="8" fill="none" stroke-linecap="round"/>
+                            </g>
+                            
+                            <!-- Blanket lines -->
+                            <rect x="80" y="300" width="240" height="120" fill="none" stroke="url(#grad2)" stroke-width="2" rx="10" opacity="0.3"/>
+                            
+                            <!-- Decorative elements -->
+                            <text x="200" y="420" font-size="24" text-anchor="middle">✨ 100+ Pages ✨</text>
+                        </svg>
+                        <div class="absolute -bottom-4 -left-4 w-24 h-24 rounded-full" style="background: var(--accent); opacity: 0.4;"></div>
+                        <div class="absolute -top-4 -right-8 w-32 h-32 rounded-full" style="background: var(--primary); opacity: 0.1;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Benefits Section -->
+    <section class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 fade-in-up">
+                What Makes This Book Special
+            </h2>
+            
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Benefit 1 -->
+                <div class="card-light rounded-2xl p-8 border scroll-reveal fade-in-up stagger-1 text-center">
+                    <div class="text-5xl mb-4">✏️</div>
+                    <h3 class="text-xl font-bold mb-4">Easy to Color</h3>
+                    <p class="text-muted text-sm">Simple, bold black outlines perfect for all skill levels—no complicated shading needed.</p>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="card-light rounded-2xl p-8 border scroll-reveal fade-in-up stagger-2 text-center">
+                    <div class="text-5xl mb-4">📄</div>
+                    <h3 class="text-xl font-bold mb-4">Single-Sided Pages</h3>
+                    <p class="text-muted text-sm">Use any coloring medium—markers, pencils, crayons—with zero bleed-through.</p>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="card-light rounded-2xl p-8 border scroll-reveal fade-in-up stagger-3 text-center">
+                    <div class="text-5xl mb-4">👨‍👩‍👧‍👦</div>
+                    <h3 class="text-xl font-bold mb-4">For All Ages</h3>
+                    <p class="text-muted text-sm">Perfect for kids exploring creativity and adults seeking mindful relaxation.</p>
+                </div>
+
+                <!-- Benefit 4 -->
+                <div class="card-light rounded-2xl p-8 border scroll-reveal fade-in-up stagger-4 text-center">
+                    <div class="text-5xl mb-4">💆</div>
+                    <h3 class="text-xl font-bold mb-4">Stress Relief</h3>
+                    <p class="text-muted text-sm">Therapeutic coloring experience designed to calm your mind and spark joy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why You'll Love This Book Section -->
+    <section class="py-20 px-4 hero-gradient">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-12 fade-in-up">
+                Why You'll Love This Book
+            </h2>
+            
+            <div class="card-light rounded-2xl p-12 border scroll-reveal">
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-3" style="color: var(--primary);">🧵 A Cozy Storyline</h3>
+                        <p class="text-muted">Every page is connected, letting you color your way through a beautiful, relaxing tale.</p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-2xl font-bold mb-3" style="color: var(--primary);">😌 Easy & Stress-Free</h3>
+                        <p class="text-muted">Thick, bold black outlines designed for all skill levels—no complicated shading, just pure fun and relaxation.</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-2xl font-bold mb-3" style="color: var(--primary);">✨ KDP Perfected</h3>
+                        <p class="text-muted">Single-sided, crisp square designs (1:1) curated specifically for a premium coloring experience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 fade-in-up">
+                Page Previews
+            </h2>
+            <p class="text-center text-muted mb-16 fade-in-up" style="animation-delay: 0.1s;">
+                Discover the themes and scenes waiting for you
+            </p>
+            
+            <div class="gallery-grid mb-12 scroll-reveal">
+                <!-- Placeholder for actual product images -->
+                <div class="gallery-item scroll-reveal">
+                    <div class="bg-gradient-to-br from-pink-50 to-orange-50 dark:from-pink-900/20 dark:to-orange-900/20 p-4 aspect-square flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="text-5xl mb-3">😺</div>
+                            <p class="font-semibold text-sm">Cozy Scenes</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item scroll-reveal">
+                    <div class="bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 p-4 aspect-square flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="text-5xl mb-3">☕</div>
+                            <p class="font-semibold text-sm">Cafe Moments</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item scroll-reveal">
+                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 p-4 aspect-square flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="text-5xl mb-3">🌿</div>
+                            <p class="font-semibold text-sm">Garden Scenes</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item scroll-reveal">
+                    <div class="bg-gradient-to-br from-purple-50 to-indigo-50 dark:from-purple-900/20 dark:to-indigo-900/20 p-4 aspect-square flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="text-5xl mb-3">🌙</div>
+                            <p class="font-semibold text-sm">Rainy Days</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item scroll-reveal">
+                    <div class="bg-gradient-to-br from-yellow-50 to-amber-50 dark:from-yellow-900/20 dark:to-amber-900/20 p-4 aspect-square flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="text-5xl mb-3">📚</div>
+                            <p class="font-semibold text-sm">Reading Time</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item scroll-reveal">
+                    <div class="bg-gradient-to-br from-rose-50 to-pink-50 dark:from-rose-900/20 dark:to-pink-900/20 p-4 aspect-square flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="text-5xl mb-3">🧘</div>
+                            <p class="font-semibold text-sm">Relaxation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <p class="text-muted mb-6">Plus 94+ more unique coloring pages!</p>
+                <button onclick="toggleModal('fullGalleryModal')" class="btn-primary px-8 py-4 rounded-full font-semibold">
+                    View All Themes
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-4 hero-gradient">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 fade-in-up">
+                How It Works
+            </h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="card-light rounded-2xl p-8 border scroll-reveal fade-in-up stagger-1 text-center">
+                    <div class="text-4xl mb-4">1️⃣</div>
+                    <h3 class="text-2xl font-bold mb-4">Start & Enjoy</h3>
+                    <p class="text-muted">Begin with simple, inviting designs that draw you into the cozy world immediately.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="card-light rounded-2xl p-8 border scroll-reveal fade-in-up stagger-2 text-center">
+                    <div class="text-4xl mb-4">2️⃣</div>
+                    <h3 class="text-2xl font-bold mb-4">Color Your Way</h3>
+                    <p class="text-muted">Use any medium—markers, colored pencils, or digital apps. Single-sided pages mean no bleed-through.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="card-light rounded-2xl p-8 border scroll-reveal fade-in-up stagger-3 text-center">
+                    <div class="text-4xl mb-4">3️⃣</div>
+                    <h3 class="text-2xl font-bold mb-4">Share & Connect</h3>
+                    <p class="text-muted">Share your creations with friends and family, spreading moments of calm and creativity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 fade-in-up">
+                What Customers Are Saying
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="card-light rounded-2xl p-8 border testimonial-card scroll-reveal">
+                    <div class="flex gap-4 mb-4">
+                        <div class="text-2xl">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <p class="mb-4 text-muted">
+                        "This coloring book has become my evening ritual. The designs are so calming and beautifully thought out. I've already printed several pages!"
+                    </p>
+                    <p class="font-semibold" style="color: var(--primary-dark);">— Sarah M.</p>
+                </div>
+
+                <div class="card-light rounded-2xl p-8 border testimonial-card scroll-reveal">
+                    <div class="flex gap-4 mb-4">
+                        <div class="text-2xl">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <p class="mb-4 text-muted">
+                        "Perfect for my kids and me! We color together and it's become quality family time. The variety keeps us engaged."
+                    </p>
+                    <p class="font-semibold" style="color: var(--primary-dark);">— James T.</p>
+                </div>
+
+                <div class="card-light rounded-2xl p-8 border testimonial-card scroll-reveal">
+                    <div class="flex gap-4 mb-4">
+                        <div class="text-2xl">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <p class="mb-4 text-muted">
+                        "I was skeptical about digital coloring, but this book is amazing. The illustrations have such personality and warmth to them."
+                    </p>
+                    <p class="font-semibold" style="color: var(--primary-dark);">— Emma L.</p>
+                </div>
+
+                <div class="card-light rounded-2xl p-8 border testimonial-card scroll-reveal">
+                    <div class="flex gap-4 mb-4">
+                        <div class="text-2xl">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <p class="mb-4 text-muted">
+                        "A wonderful escape from screen fatigue. I print the pages and it's like my own therapeutic art session!"
+                    </p>
+                    <p class="font-semibold" style="color: var(--primary-dark);">— Michael R.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 px-4 hero-gradient">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 fade-in-up">
+                Frequently Asked Questions
+            </h2>
+            
+            <div class="space-y-4">
+                <details class="card-light rounded-lg border p-6 cursor-pointer group scroll-reveal">
+                    <summary class="font-semibold text-lg flex justify-between items-center">
+                        How do I access the coloring book after purchase?
+                        <span class="text-2xl group-open:rotate-180 transition">›</span>
+                    </summary>
+                    <p class="text-muted mt-4">You'll receive a download link immediately after purchase. The file is a PDF that you can print or open in any digital coloring app. No subscription needed!</p>
+                </details>
+
+                <details class="card-light rounded-lg border p-6 cursor-pointer group scroll-reveal">
+                    <summary class="font-semibold text-lg flex justify-between items-center">
+                        Can I print these pages?
+                        <span class="text-2xl group-open:rotate-180 transition">›</span>
+                    </summary>
+                    <p class="text-muted mt-4">Absolutely! All pages are high-resolution and print-friendly. Print as many copies as you like for personal use.</p>
+                </details>
+
+                <details class="card-light rounded-lg border p-6 cursor-pointer group scroll-reveal">
+                    <summary class="font-semibold text-lg flex justify-between items-center">
+                        Is this suitable for children?
+                        <span class="text-2xl group-open:rotate-180 transition">›</span>
+                    </summary>
+                    <p class="text-muted mt-4">Yes! We've designed pages with varying complexity levels. Some are perfect for young children, while others challenge older kids and adults.</p>
+                </details>
+
+                <details class="card-light rounded-lg border p-6 cursor-pointer group scroll-reveal">
+                    <summary class="font-semibold text-lg flex justify-between items-center">
+                        Do you offer refunds?
+                        <span class="text-2xl group-open:rotate-180 transition">›</span>
+                    </summary>
+                    <p class="text-muted mt-4">We stand behind our product! If you're not satisfied within 30 days, we offer a full refund, no questions asked.</p>
+                </details>
+
+                <details class="card-light rounded-lg border p-6 cursor-pointer group scroll-reveal">
+                    <summary class="font-semibold text-lg flex justify-between items-center">
+                        Can I use this with digital coloring apps?
+                        <span class="text-2xl group-open:rotate-180 transition">›</span>
+                    </summary>
+                    <p class="text-muted mt-4">Yes! The PDF works perfectly with popular apps like Procreate, Adobe Fresco, and other digital coloring applications.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta" class="py-20 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 fade-in-up">
+                Ready to Find Your Calm?
+            </h2>
+            <p class="text-xl text-muted mb-8 fade-in-up" style="animation-delay: 0.1s;">
+                Start your coloring journey today and discover the peace within Cozy Little Moments. Just <span class="font-bold" style="color: var(--primary);">$2.99</span> for 100+ pages of pure relaxation.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in-up mb-8" style="animation-delay: 0.2s;">
+                <button data-gumroad-action="buy" class="btn-primary px-10 py-5 rounded-full font-bold text-lg hover:shadow-xl">
+                    Get Cozy Little Moments - $2.99
+                </button>
+                <button onclick="toggleModal('contactModal')" class="border-2 px-10 py-5 rounded-full font-bold text-lg hover:bg-opacity-5 transition" style="border-color: var(--primary); color: var(--primary);">
+                    Ask a Question
+                </button>
+            </div>
+
+            <p class="text-sm text-muted fade-in-up" style="animation-delay: 0.3s;">
+                💳 Secure payment • 🔐 Your data is safe • ♾️ Lifetime access • 📥 Instant download
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-opacity-50 backdrop-blur border-t border-gray-200 dark:border-gray-800 py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h4 class="font-bold mb-4" style="color: var(--primary);">Cozy Little Moments</h4>
+                    <p class="text-sm text-muted">By Dina Hadad. A coloring journey to calm & joy.</p>
+                </div>
+                <div>
+                    <h5 class="font-semibold mb-4">Quick Links</h5>
+                    <ul class="space-y-2 text-sm text-muted">
+                        <li><a href="#features" class="hover:opacity-70 transition">How It Works</a></li>
+                        <li><a href="#gallery" class="hover:opacity-70 transition">Gallery</a></li>
+                        <li><a href="#benefits" class="hover:opacity-70 transition">Reviews</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-semibold mb-4">Support</h5>
+                    <ul class="space-y-2 text-sm text-muted">
+                        <li><a href="#" class="hover:opacity-70 transition">Contact</a></li>
+                        <li><a href="#" class="hover:opacity-70 transition">Privacy</a></li>
+                        <li><a href="#" class="hover:opacity-70 transition">Terms</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-semibold mb-4">Creator</h5>
+                    <ul class="space-y-2 text-sm text-muted">
+                        <li><a href="#" class="hover:opacity-70 transition">Instagram</a></li>
+                        <li><a href="#" class="hover:opacity-70 transition">Twitter</a></li>
+                        <li><a href="#" class="hover:opacity-70 transition">More Books</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-200 dark:border-gray-800 pt-8 text-center text-sm text-muted">
+                <p>&copy; 2024 Cozy Little Moments by Dina Hadad. All rights reserved. Made with 💛</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="fullGalleryModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="toggleModal('fullGalleryModal')">×</button>
+            <h2 class="text-3xl font-bold mb-6">All Page Themes</h2>
+            <p class="text-muted mb-8">Preview the variety of cozy scenes and themes in this 100+ page coloring book:</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+                <div class="bg-gradient-to-br from-pink-100 to-orange-100 dark:from-pink-900 dark:to-orange-900 rounded-lg p-6 aspect-square flex items-center justify-center text-center">
+                    <div>
+                        <div class="text-3xl mb-2">🛋️</div>
+                        <p class="text-xs font-semibold">Cozy Moment</p>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-green-100 to-emerald-100 dark:from-green-900 dark:to-emerald-900 rounded-lg p-6 aspect-square flex items-center justify-center text-center">
+                    <div>
+                        <div class="text-3xl mb-2">🪴</div>
+                        <p class="text-xs font-semibold">Garden Paws</p>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-blue-100 to-cyan-100 dark:from-blue-900 dark:to-cyan-900 rounded-lg p-6 aspect-square flex items-center justify-center text-center">
+                    <div>
+                        <div class="text-3xl mb-2">🌧️</div>
+                        <p class="text-xs font-semibold">Rainy Day</p>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-purple-100 to-indigo-100 dark:from-purple-900 dark:to-indigo-900 rounded-lg p-6 aspect-square flex items-center justify-center text-center">
+                    <div>
+                        <div class="text-3xl mb-2">😴</div>
+                        <p class="text-xs font-semibold">Cat Napping</p>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-pink-100 to-rose-100 dark:from-pink-900 dark:to-rose-900 rounded-lg p-6 aspect-square flex items-center justify-center text-center">
+                    <div>
+                        <div class="text-3xl mb-2">☕</div>
+                        <p class="text-xs font-semibold">Cafe Time</p>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-slate-100 to-gray-100 dark:from-slate-900 dark:to-gray-900 rounded-lg p-6 aspect-square flex items-center justify-center text-center">
+                    <div>
+                        <div class="text-3xl mb-2">📚</div>
+                        <p class="text-xs font-semibold">Reading</p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-muted mb-6">Each theme includes multiple variations and beautiful cozy scenarios perfect for all ages and skill levels.</p>
+            
+            <button data-gumroad-action="buy" class="btn-primary w-full py-4 rounded-lg font-semibold text-lg">
+                Get All 100+ Pages - $2.99
+            </button>
+        </div>
+    </div>
+
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="toggleModal('contactModal')">×</button>
+            <h2 class="text-3xl font-bold mb-6">Get in Touch</h2>
+            <p class="text-muted mb-6">Have a question about Cozy Little Moments? We'd love to hear from you! Send us a message and we'll get back to you within 24 hours.</p>
+            <form class="space-y-4">
+                <input type="text" placeholder="Your Name" class="w-full p-3 border rounded-lg card-light outline-none focus:ring-2" style="--tw-ring-color: var(--primary);">
+                <input type="email" placeholder="Your Email" class="w-full p-3 border rounded-lg card-light outline-none focus:ring-2" style="--tw-ring-color: var(--primary);">
+                <textarea placeholder="Your Message" rows="4" class="w-full p-3 border rounded-lg card-light outline-none focus:ring-2" style="--tw-ring-color: var(--primary);"></textarea>
+                <button type="button" onclick="alert('Thanks for reaching out! We\'ll get back to you soon.'); toggleModal('contactModal')" class="btn-primary w-full py-3 rounded-lg font-semibold">
+                    Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Modal toggle
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.toggle('active');
+        }
+
+        // Close modal when clicking outside
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Track scroll for nav shadow
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
